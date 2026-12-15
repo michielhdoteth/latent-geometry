@@ -1,129 +1,82 @@
 # What Actually Happens Inside a Language Model?
 
-**Latent geometry across language models, from GPT-2 to Qwen3.5**
+**A reproducible study of hidden-state geometry, semantic alignment, and training in language models.**
 
-An exploratory, reproducible study of how hidden-state geometry relates to
-domain, meaning, training, and model behavior. The public repository contains
-the analysis code, compact derived results, figures, and a detailed report.
-The larger raw activation and per-sample extraction files are generated locally
-and are intentionally excluded from the GitHub release; see
-[`docs/results_index.md`](docs/results_index.md) for the evidence inventory.
+This project measures how token representations move through transformer layers, how those geometric patterns change with training, and whether they track domain, meaning, or model behavior. It reconstructs a May 2025 GPT-2 exploration with a new pipeline and controls; the lost original data and measurements are treated as motivation, not as evidence.
 
-> **Research status:** most cross-model findings are exploratory, based on 25
-> generated samples per domain. A 200-sample-per-domain GPT-2 run now
-> reproduces its layer-depth profile; the larger multi-model study remains
-> incomplete. These results are not peer-reviewed or independently reproduced.
+> **Research status:** exploratory. Most cross-model experiments use 25 generated samples per domain. A 200-sample-per-domain GPT-2 run replicates its layer-profile result. The broader multi-model main study is incomplete. The results have not been independently reproduced or peer reviewed.
 
-## Selected results
+## What we found
 
-- Pythia-160M's curvature, path-length, and intrinsic-dimension depth-profile
-  shapes are already highly correlated with the final checkpoint at random
-  initialization. This is profile stability, not evidence that individual
-  representations are unchanged.
-- In Qwen3.5-0.8B, cosine similarity between four translations rises from
-  0.41 at the embedding to 0.62 around layer 12, then falls to 0.17 at the
-  output. This is an observed pattern; a shared semantic middle is one possible
-  interpretation, not a demonstrated mechanism.
-- Geometry classifies the study's eight text domains at 0.93–0.975 balanced
-  accuracy, while TF-IDF reaches 1.00. The current corpus shows no demonstrated
-  incremental domain-classification benefit from geometry.
-- Removing the first principal direction raises GPT-2 loss by 1.63 nats in
-  this intervention, while the Qwen3.5 effect is small and its interval
-  includes zero. Functional importance does not transfer uniformly.
+- **Some depth-profile shapes exist at initialization.** In Pythia-160M, curvature, path-length, and intrinsic-dimension profiles are already highly correlated with the final checkpoint’s profiles at random initialization. This is stability of the profile across depth, not evidence that the underlying representations are unchanged.
+- **Cross-language similarity rises and falls with depth.** In Qwen3.5-0.8B, mean pairwise cosine for four translations rises from 0.41 at the embedding to 0.62 around layer 12, then falls to 0.17 at the output. A shared semantic middle is one possible explanation, not a demonstrated mechanism.
+- **Geometry classifies domains, but adds no demonstrated value over words.** Geometric features reach 0.93–0.975 balanced accuracy on eight generated text domains; TF-IDF reaches 1.00. On this corpus, geometry does not improve domain classification beyond lexical features.
+- **Prominent directions are not universally important.** Removing GPT-2’s first principal direction at layer 6 raises loss by 1.63 nats (bootstrap 95% CI 0.78–2.37). In Qwen3.5, the first-direction effect is small and its interval includes zero; it is also smaller than the second direction’s effect.
 
-See the [full report](docs/research_report.md),
-[experiment ledger](docs/experiment_ledger.md), and
-[results index](docs/results_index.md) for methods, caveats, and artifact
-locations.
+These findings are conditional on the tested models, generated corpus, sample sizes, and interventions. The [research report](docs/research_report.md) includes methods, results, interpretations, and limitations. The [experiment ledger](docs/experiment_ledger.md) separates measurements from hypotheses and failed approaches.
 
-![Cross-lingual translation similarity through model depth](figures/crosslingual_translation_research.png)
+## Featured visualization
 
-*Lines connect reported observations, not reconstructed intermediate
-measurements. Independent model scales are used where figures compare models.*
+![Cross-language translation similarity through model depth](figures/crosslingual_translation_research.png)
 
-## Evidence and release contents
+The lines connect layer-wise measured observations. The full [cross-language animation](animations/crosslingual_translation_research.mp4) shows the four translations moving through the GPT-2 and Qwen3.5 layer spaces; each model uses its own PCA basis.
 
-The committed compact CSV/JSON tables and figures are derived from measured
-activations. Local extraction manifests record model, corpus hash, precision,
-and run metadata. Raw hidden-state arrays and per-sample parquet shards are
-local outputs and are not included in this GitHub-ready branch because the
-working raw outputs total about 10 GB. Re-run the documented pipeline to
-regenerate them. No claim in this repository depends on the lost May 2025
-measurements; those observations are described as motivation only.
+## Methods and evidence
 
-Before citing a numeric result, consult its experiment's aggregate files and
-the report's sample size, controls, inferential method, and stated limitations.
+The pipeline extracts hidden states at the embedding input and after every decoder block. It keeps token, layer, and generation trajectories separate and measures geometric, spectral, similarity, and intrinsic-dimension properties. Metrics are checked against analytic constructions; inference uses sample-level resampling and permutation tests where applicable.
 
-## Layout
+The public repository includes the source code, configuration, methods, figures, animations, and compact aggregate CSV/JSON results. Raw hidden-state arrays and per-sample parquet shards are excluded: the local raw outputs total about 10 GB. The public aggregate tables let readers inspect the reported summaries, but do not allow full recomputation from raw activations. The scripts and local manifests describe regeneration. See the [results index](docs/results_index.md) for the artifact map.
 
-```
-configs/            model registry, corpus and experiment configuration
-src/latent_geom/    library: adapters, data, metrics, experiments, visualization
-scripts/            command-line entry points (numbered by pipeline stage)
-tests/              unit tests for every metric and core utility
-results/raw/        local raw activations and per-sample shards (not committed)
-results/aggregated/ aggregated tables, statistics and JSON summaries
-figures/            SVG/PNG scientific figures
-animations/         MP4 and interactive HTML visualizations
-docs/               literature review, methods, environment, report, ledger
-```
+The domain corpus is generated by the included code. Results should not be read as evidence that geometric features capture semantic information independently of vocabulary or formatting. The study compares models that differ in architecture, tokenizer, scale, training data, and post-training; cross-model differences are descriptive.
 
-## Setup
+## Reproduce
 
-```
+The recorded environment is Windows, Python 3.12, and CUDA. Start by installing the pinned research dependencies:
+
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-Windows, Python 3.12, torch 2.12 (CUDA 12.6), transformers 5.19. See
-`docs/environment.md` for the exact hardware and versions.
+Build the exploratory corpus and run the pipeline stages:
 
-## Pipeline
-
-```
+```powershell
 python scripts/00_build_corpus.py --n-per-domain 25 --tag exploratory
 python scripts/01_extract.py --model gpt2 --corpus-tag exploratory --generation
 python scripts/run_experiment.py --experiment a --models gpt2
 python scripts/run_experiment.py --experiment b --models gpt2
-python scripts/run_experiment.py --experiment c --models gpt2 qwen3.5-0.8b-base
-python scripts/run_experiment.py --experiment e --models gpt2
-python scripts/run_experiment.py --experiment f --models gpt2
-python scripts/run_experiment.py --experiment g --models gpt2
-python scripts/05_training_dynamics.py --steps 0 1000 4000 16000 143000
 python scripts/10_make_figures.py
-python scripts/11_animate_semantics.py --group translation_research
 ```
 
-Every stage is resumable: raw activations and per-sample metric shards are
-verified and skipped when present. Models are loaded sequentially.
+See `scripts/`, `configs/experiments.yaml`, and [the results index](docs/results_index.md) for the other experiments and model selections. Model weights are downloaded from their respective Hugging Face repositories; they are not included here. Extraction is resumable and can require substantial GPU memory, storage, and runtime.
 
-## Tests
+Run the test suite from PowerShell:
 
+```powershell
+$env:PYTHONPATH = "src"
+python -m pytest tests -q
 ```
-$env:PYTHONPATH="src"; python -m pytest tests -q
-```
 
-## Documents
+## Repository map
 
-- `docs/literature_review.md`
-- `docs/methods.md` (metric definitions, statistics, controls)
-- `docs/research_report.md`
-- `docs/experiment_ledger.md` (measured / hypothesis / interpretation / failure)
-- `docs/environment.md`
+| Path | Contents |
+|---|---|
+| `src/latent_geom/` | Extraction, model adapters, metrics, experiments, statistics, visualization |
+| `configs/` | Model registry and experiment settings |
+| `scripts/` | Corpus, extraction, experiment, figure, and animation entry points |
+| `results/aggregated/` | Compact derived evidence committed for review |
+| `figures/`, `animations/` | Generated research visuals |
+| `docs/` | Literature review, methods, report, environment, and experiment ledger |
+| `tests/` | Analytic metric, alignment, and statistics tests |
 
 ## License and citation
 
-Code is released under MIT. The original report, figures, animations, and
-derived result tables are released under CC BY 4.0. Third-party and model
-terms remain in force; see [LICENSING.md](LICENSING.md). Citation metadata is
-in [CITATION.cff](CITATION.cff).
+Original code is licensed under [MIT](LICENSE). Original research text, figures, animations, and derived result tables are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). Third-party material and model terms remain separate; see [LICENSING.md](LICENSING.md). Citation metadata is in [CITATION.cff](CITATION.cff).
 
-## GitHub release preparation
+## Links
 
-This compact release is published at
-[github.com/michielhdoteth/latent-geometry](https://github.com/michielhdoteth/latent-geometry)
-on the `main` branch. It excludes generated activation caches, Python
-bytecode, and `.workspace` scratchpad content while retaining source code,
-analysis tables, figures, animations, and methods. The larger raw activations
-and per-sample parquet files remain local and can be regenerated using the
-pipeline above.
+- [Public repository](https://github.com/michielhdoteth/latent-geometry)
+- [Research report](docs/research_report.md)
+- [Methods](docs/methods.md)
+- [Experiment ledger](docs/experiment_ledger.md)
+- [Results index](docs/results_index.md)
 
