@@ -119,17 +119,11 @@ in [CITATION.cff](CITATION.cff).
 
 ## GitHub release preparation
 
-The `github-release` branch is the compact, upload-ready snapshot. It has a
-clean history separate from the local working branch, excludes generated
-activation caches, Python bytecode, and `.workspace` scratchpad content, and
-retains the source code, analysis tables, figures, and methods. No remote is
-configured in this checkout, so this preparation does not publish or push
-anything.
-
-To publish this branch after creating an empty GitHub repository, add its URL
-as `origin` and run:
-
-```
-git push -u origin github-release:main
-```
+This compact release is published at
+[github.com/michielhdoteth/latent-geometry](https://github.com/michielhdoteth/latent-geometry)
+on the `main` branch. It excludes generated activation caches, Python
+bytecode, and `.workspace` scratchpad content while retaining source code,
+analysis tables, figures, animations, and methods. The larger raw activations
+and per-sample parquet files remain local and can be regenerated using the
+pipeline above.
 
