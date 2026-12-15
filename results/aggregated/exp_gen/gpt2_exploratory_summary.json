@@ -1,0 +1,58 @@
+{
+  "model": "gpt2",
+  "corpus": "exploratory",
+  "n_generation_rows": 520,
+  "n_domains": 8,
+  "n_generated_tokens": 24,
+  "mean_profile_corr": 0.4399088946929816,
+  "per_metric": {
+    "centered.curvature_mean": {
+      "gen_mean": 0.0855,
+      "tok_mean": 0.0926,
+      "diff_gen_minus_tok": -0.0072,
+      "profile_corr": 0.9997
+    },
+    "centered.effective_rank": {
+      "gen_mean": 12.0733,
+      "tok_mean": 6.3038,
+      "diff_gen_minus_tok": 5.7695,
+      "profile_corr": -0.5477
+    },
+    "centered.mean_step": {
+      "gen_mean": 85.0743,
+      "tok_mean": 112.0607,
+      "diff_gen_minus_tok": -26.9864,
+      "profile_corr": 0.8993
+    },
+    "centered.path_length": {
+      "gen_mean": 1956.7099,
+      "tok_mean": 7059.8268,
+      "diff_gen_minus_tok": -5103.1169,
+      "profile_corr": 0.8993
+    },
+    "centered.spectral_entropy_norm": {
+      "gen_mean": 0.7708,
+      "tok_mean": 0.2434,
+      "diff_gen_minus_tok": 0.5274,
+      "profile_corr": -0.5738
+    },
+    "centered.two_nn": {
+      "gen_mean": 3.5092,
+      "tok_mean": 6.0237,
+      "diff_gen_minus_tok": -2.5144,
+      "profile_corr": 0.4101
+    },
+    "l2.cos_self_global": {
+      "gen_mean": 0.6785,
+      "tok_mean": 0.6236,
+      "diff_gen_minus_tok": 0.0549,
+      "profile_corr": 0.74
+    },
+    "raw.anisotropy_mean_norm": {
+      "gen_mean": 0.8253,
+      "tok_mean": 0.4412,
+      "diff_gen_minus_tok": 0.3841,
+      "profile_corr": 0.6924
+    }
+  }
+}

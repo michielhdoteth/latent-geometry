@@ -1,0 +1,60 @@
+{
+  "surface": {
+    "score": 0.975,
+    "null_mean": 0.11380000000000001,
+    "null_p95": 0.155,
+    "p_value": 0.0196078431372549,
+    "gain_over_null": 0.8612,
+    "q_value": 0.0196078431372549
+  },
+  "geometry": {
+    "score": 0.9299999999999999,
+    "null_mean": 0.11549999999999999,
+    "null_p95": 0.165,
+    "p_value": 0.0196078431372549,
+    "gain_over_null": 0.8145,
+    "q_value": 0.0196078431372549
+  },
+  "layer_geometry": {
+    "score": 0.8600000000000001,
+    "null_mean": 0.10920000000000002,
+    "null_p95": 0.14500000000000002,
+    "p_value": 0.0196078431372549,
+    "gain_over_null": 0.7508000000000001,
+    "q_value": 0.0196078431372549
+  },
+  "surface+geometry": {
+    "score": 0.99,
+    "null_mean": 0.1166,
+    "null_p95": 0.155,
+    "p_value": 0.0196078431372549,
+    "gain_over_null": 0.8734,
+    "q_value": 0.0196078431372549
+  },
+  "geometry+layer_geometry": {
+    "score": 0.95,
+    "null_mean": 0.1158,
+    "null_p95": 0.15775,
+    "p_value": 0.0196078431372549,
+    "gain_over_null": 0.8341999999999999,
+    "q_value": 0.0196078431372549
+  },
+  "lexical": {
+    "score": 1.0,
+    "null_mean": 0.1107,
+    "null_p95": 0.15500000000000003,
+    "p_value": 0.0196078431372549,
+    "gain_over_null": 0.8893,
+    "q_value": 0.0196078431372549
+  },
+  "gain_geometry_over_surface": {
+    "delta": 0.015000000000000013,
+    "null_mean": 0.0026999999999999993,
+    "p_value": 0.37254901960784315
+  },
+  "gain_geometry_over_lexical": {
+    "delta": -0.010000000000000009,
+    "null_mean": 0.009000000000000001,
+    "p_value": 0.7450980392156863
+  }
+}

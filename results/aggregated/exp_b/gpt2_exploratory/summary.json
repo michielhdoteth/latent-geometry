@@ -1,0 +1,27 @@
+{
+  "model": "gpt2",
+  "corpus": "exploratory",
+  "n_layers": 12,
+  "silhouette_by_layer": {
+    "0": 0.1296,
+    "1": 0.1526,
+    "2": 0.1482,
+    "3": 0.1453,
+    "4": 0.1546,
+    "5": 0.1373,
+    "6": 0.13,
+    "7": 0.1137,
+    "8": 0.0843,
+    "9": 0.0662,
+    "10": 0.1023,
+    "11": 0.1193,
+    "12": 0.0746
+  },
+  "silhouette_peak_layer": 4,
+  "mean_adjacent_cka": 0.908821035557691,
+  "min_adjacent_cka": 0.28329036627597237,
+  "min_cka_transition": 11,
+  "max_reorg_layer": 12,
+  "profiles_csv": "C:\\Users\\michi\\Desktop\\New folder\\latent-geometry\\results\\aggregated\\exp_b\\gpt2_exploratory\\domain_layer_profiles.csv",
+  "cka_profile_csv": "C:\\Users\\michi\\Desktop\\New folder\\latent-geometry\\results\\aggregated\\exp_b\\gpt2_exploratory\\cka_adjacent_profile.csv"
+}

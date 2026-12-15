@@ -1,0 +1,58 @@
+{
+  "model": "qwen3.5-0.8b-base",
+  "corpus": "exploratory",
+  "n_generation_rows": 1000,
+  "n_domains": 8,
+  "n_generated_tokens": 24,
+  "mean_profile_corr": 0.5988481528807992,
+  "per_metric": {
+    "centered.curvature_mean": {
+      "gen_mean": 0.8618,
+      "tok_mean": 0.8315,
+      "diff_gen_minus_tok": 0.0303,
+      "profile_corr": 0.9962
+    },
+    "centered.effective_rank": {
+      "gen_mean": 14.1765,
+      "tok_mean": 31.4988,
+      "diff_gen_minus_tok": -17.3223,
+      "profile_corr": 0.2562
+    },
+    "centered.mean_step": {
+      "gen_mean": 3.8208,
+      "tok_mean": 3.9644,
+      "diff_gen_minus_tok": -0.1436,
+      "profile_corr": 0.9952
+    },
+    "centered.path_length": {
+      "gen_mean": 87.8792,
+      "tok_mean": 249.7563,
+      "diff_gen_minus_tok": -161.8771,
+      "profile_corr": 0.9952
+    },
+    "centered.spectral_entropy_norm": {
+      "gen_mean": 0.8491,
+      "tok_mean": 0.832,
+      "diff_gen_minus_tok": 0.017,
+      "profile_corr": 0.13
+    },
+    "centered.two_nn": {
+      "gen_mean": 6.6473,
+      "tok_mean": 7.9381,
+      "diff_gen_minus_tok": -1.2908,
+      "profile_corr": -0.2401
+    },
+    "l2.cos_self_global": {
+      "gen_mean": 0.3929,
+      "tok_mean": 0.3375,
+      "diff_gen_minus_tok": 0.0553,
+      "profile_corr": 0.8601
+    },
+    "raw.anisotropy_mean_norm": {
+      "gen_mean": 0.6394,
+      "tok_mean": 0.5673,
+      "diff_gen_minus_tok": 0.072,
+      "profile_corr": 0.798
+    }
+  }
+}

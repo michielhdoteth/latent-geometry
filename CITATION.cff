@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or research, please cite this repository and the
+  associated report.
+title: "What Actually Happens Inside a Language Model? Latent Geometry Across Language Models"
+authors:
+  - family-names: Horstman
+    given-names: Michiel
+type: software
+date-released: 2026-12-14

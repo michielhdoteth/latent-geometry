@@ -1,0 +1,56 @@
+# Experiment configuration (keys mirror the code defaults).
+
+corpus:
+  exploratory:
+    n_per_domain: 25
+    seed: 0
+    max_tokens: 64
+  main:
+    n_per_domain: 200
+    seed: 0
+    max_tokens: 64
+  training:
+    n_per_domain: 4
+    seed: 0
+    max_tokens: 64
+
+extraction:
+  dtype: float16
+  device: cuda
+  batch: 1
+  generation:
+    enabled_for_primary: true
+    samples_per_domain: 5
+    new_tokens: 24
+    greedy: true
+
+experiments:
+  a_domain:
+    classifier: logistic_regression
+    cv: grouped_5fold
+    n_permutations: 50
+  b_layers:
+    cka_samples_per_domain: 5
+    n_bootstrap: 1000
+  c_crossgen:
+    depth_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    n_permutations: 2000
+    matched_cka_samples: 8
+    min_span_iou: 0.5
+  d_training:
+    model: pythia-160m
+    checkpoints: [0, 1000, 4000, 16000, 143000]
+  e_semantic:
+    max_tokens: 64
+    n_permutations: 5000
+  f_perturbation:
+    n_per_domain: 8
+    variants: [token_shuffle, local_shuffle, irrelevant_prefix, contradiction]
+    n_permutations: 5000
+  g_capability:
+    ablation_layer_fraction: 0.5
+    n_direction_samples: 24
+    n_eval_samples: 12
+    n_random_directions: 10
+    arithmetic_problems: 40
+    arithmetic_new_tokens: 6

@@ -1,0 +1,27 @@
+{
+  "model": "pythia-160m",
+  "corpus": "exploratory",
+  "n_layers": 12,
+  "silhouette_by_layer": {
+    "0": 0.0211,
+    "1": 0.1161,
+    "2": 0.0977,
+    "3": 0.0925,
+    "4": 0.1077,
+    "5": 0.0807,
+    "6": 0.1087,
+    "7": 0.0895,
+    "8": 0.0757,
+    "9": 0.0665,
+    "10": 0.1182,
+    "11": 0.1596,
+    "12": 0.0838
+  },
+  "silhouette_peak_layer": 11,
+  "mean_adjacent_cka": 0.8526856638988128,
+  "min_adjacent_cka": 0.31057659393678333,
+  "min_cka_transition": 11,
+  "max_reorg_layer": 4,
+  "profiles_csv": "C:\\Users\\michi\\Desktop\\New folder\\latent-geometry\\results\\aggregated\\exp_b\\pythia-160m_exploratory\\domain_layer_profiles.csv",
+  "cka_profile_csv": "C:\\Users\\michi\\Desktop\\New folder\\latent-geometry\\results\\aggregated\\exp_b\\pythia-160m_exploratory\\cka_adjacent_profile.csv"
+}

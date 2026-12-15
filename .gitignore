@@ -1,0 +1,22 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environments, model caches, and editor state
+.venv/
+venv/
+.cache/
+.workspace/
+.env
+.env.*
+!.env.example
+
+# Large derived activation and per-sample extraction artifacts.
+# Keep compact aggregate CSV/JSON results in version control.
+results/raw/
+
+# Temporary render artifacts
+animations/_frame_check.png

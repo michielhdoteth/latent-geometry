@@ -1,0 +1,237 @@
+# Model registry.
+# Every entry below was verified against the Hugging Face Hub on 2026-12-14:
+# repository exists, is public, and config.json was read. `hidden_size`,
+# `num_layers`, `num_heads` and `vocab_size` come from the checkpoint config
+# (text_config for multimodal wrappers). `release_date` is the announcement
+# month from the model family's primary source (paper or official blog);
+# it is a generation label, not an experimental variable.
+#
+# Qwen/Qwen4-0.8B was checked and does NOT exist on the Hub as of 2026-12-14;
+# it is therefore not registered. Additional models can be added without
+# changing the methodology.
+
+models:
+
+  gpt2:
+    hf_id: gpt2
+    family: gpt2
+    generation: GPT-2 (2019)
+    params_m: 124
+    hidden_size: 768
+    num_layers: 12
+    num_heads: 12
+    vocab_size: 50257
+    license: mit
+    architecture: GPT2LMHeadModel
+    tokenizer: GPT2 BPE
+    release_date: "2019-02"
+    native_dtype: float32
+    notes: Absolute learned position embeddings; LayerNorm; primary historical model.
+
+  gpt2-medium:
+    hf_id: gpt2-medium
+    family: gpt2
+    generation: GPT-2 (2019)
+    params_m: 355
+    hidden_size: 1024
+    num_layers: 24
+    num_heads: 16
+    vocab_size: 50257
+    license: mit
+    architecture: GPT2LMHeadModel
+    tokenizer: GPT2 BPE
+    release_date: "2019-02"
+    native_dtype: float32
+    notes: Parameter-scale control within the GPT-2 family.
+
+  opt-125m:
+    hf_id: facebook/opt-125m
+    family: opt
+    generation: OPT (2022)
+    params_m: 125
+    hidden_size: 768
+    num_layers: 12
+    num_heads: 12
+    vocab_size: 50272
+    license: OPT-175B license (research use)
+    architecture: OPTForCausalLM
+    tokenizer: GPT-2 BPE
+    release_date: "2022-05"
+    native_dtype: float16
+    notes: Learned absolute positions; pre-LayerNorm.
+
+  opt-350m:
+    hf_id: facebook/opt-350m
+    family: opt
+    generation: OPT (2022)
+    params_m: 350
+    hidden_size: 1024
+    num_layers: 24
+    num_heads: 16
+    vocab_size: 50272
+    license: OPT-175B license (research use)
+    architecture: OPTForCausalLM
+    tokenizer: GPT-2 BPE
+    release_date: "2022-05"
+    native_dtype: float16
+    notes: Non-standard 350M size (16 heads, 24 layers).
+
+  pythia-160m:
+    hf_id: EleutherAI/pythia-160m
+    family: pythia
+    generation: Pythia (2023)
+    params_m: 160
+    hidden_size: 768
+    num_layers: 12
+    num_heads: 12
+    vocab_size: 50304
+    license: apache-2.0
+    architecture: GPTNeoXForCausalLM
+    tokenizer: GPT-NeoX BPE
+    release_date: "2023-04"
+    native_dtype: float16
+    notes: 154 public training checkpoints; rotary positions; used for Experiment D.
+
+  pythia-410m:
+    hf_id: EleutherAI/pythia-410m
+    family: pythia
+    generation: Pythia (2023)
+    params_m: 410
+    hidden_size: 1024
+    num_layers: 24
+    num_heads: 16
+    vocab_size: 50304
+    license: apache-2.0
+    architecture: GPTNeoXForCausalLM
+    tokenizer: GPT-NeoX BPE
+    release_date: "2023-04"
+    native_dtype: float16
+    notes: Parameter-scale control within Pythia.
+
+  pythia-1b:
+    hf_id: EleutherAI/pythia-1b
+    family: pythia
+    generation: Pythia (2023)
+    params_m: 1000
+    hidden_size: 2048
+    num_layers: 16
+    num_heads: 8
+    vocab_size: 50304
+    license: apache-2.0
+    architecture: GPTNeoXForCausalLM
+    tokenizer: GPT-NeoX BPE
+    release_date: "2023-04"
+    native_dtype: float16
+    notes: Optional; 16 layers, 8 heads.
+
+  qwen2-0.5b:
+    hf_id: Qwen/Qwen2-0.5B
+    family: qwen2
+    generation: Qwen2 (2024)
+    params_m: 494
+    hidden_size: 896
+    num_layers: 24
+    num_heads: 14
+    vocab_size: 151936
+    license: apache-2.0
+    architecture: Qwen2ForCausalLM
+    tokenizer: Qwen2 BPE
+    release_date: "2024-06"
+    native_dtype: bfloat16
+    notes: RoPE; RMSNorm; GQA (2 KV heads).
+
+  qwen2.5-0.5b:
+    hf_id: Qwen/Qwen2.5-0.5B
+    family: qwen2.5
+    generation: Qwen2.5 (2024)
+    params_m: 494
+    hidden_size: 896
+    num_layers: 24
+    num_heads: 14
+    vocab_size: 151936
+    license: apache-2.0
+    architecture: Qwen2ForCausalLM
+    tokenizer: Qwen2.5 BPE
+    release_date: "2024-09"
+    native_dtype: bfloat16
+    notes: Same shape as Qwen2-0.5B; generation control; matched base for instruction-tuning comparison.
+
+  qwen2.5-0.5b-instruct:
+    hf_id: Qwen/Qwen2.5-0.5B-Instruct
+    family: qwen2.5
+    generation: Qwen2.5 (2024)
+    params_m: 494
+    hidden_size: 896
+    num_layers: 24
+    num_heads: 14
+    vocab_size: 151936
+    license: apache-2.0
+    architecture: Qwen2ForCausalLM
+    tokenizer: Qwen2.5 BPE
+    release_date: "2024-09"
+    native_dtype: bfloat16
+    notes: Instruction-tuned matched pair with qwen2.5-0.5b (same tokenizer and shape).
+
+  qwen3-0.6b-base:
+    hf_id: Qwen/Qwen3-0.6B-Base
+    family: qwen3
+    generation: Qwen3 (2025)
+    params_m: 596
+    hidden_size: 1024
+    num_layers: 28
+    num_heads: 16
+    vocab_size: 151936
+    license: apache-2.0
+    architecture: Qwen3ForCausalLM
+    tokenizer: Qwen3 BPE
+    release_date: "2025-04"
+    native_dtype: bfloat16
+    notes: Base checkpoint; RoPE; RMSNorm; GQA.
+
+  qwen3-1.7b-base:
+    hf_id: Qwen/Qwen3-1.7B-Base
+    family: qwen3
+    generation: Qwen3 (2025)
+    params_m: 1715
+    hidden_size: 2048
+    num_layers: 28
+    num_heads: 16
+    vocab_size: 151936
+    license: apache-2.0
+    architecture: Qwen3ForCausalLM
+    tokenizer: Qwen3 BPE
+    release_date: "2025-04"
+    native_dtype: bfloat16
+    notes: Base checkpoint; parameter-scale control.
+
+  qwen3.5-0.8b-base:
+    hf_id: Qwen/Qwen3.5-0.8B-Base
+    family: qwen3.5
+    generation: Qwen3.5 (2026)
+    params_m: 800
+    hidden_size: 1024
+    num_layers: 24
+    num_heads: 8
+    vocab_size: 248320
+    license: apache-2.0
+    architecture: Qwen3_5ForConditionalGeneration (text backbone)
+    tokenizer: Qwen3.5 BPE
+    release_date: "2026-03"
+    native_dtype: bfloat16
+    notes: Hybrid Gated-DeltaNet linear attention + full attention every 4th layer; multimodal wrapper, text-only used here; primary modern model.
+
+  qwen3.5-2b-base:
+    hf_id: Qwen/Qwen3.5-2B-Base
+    family: qwen3.5
+    generation: Qwen3.5 (2026)
+    params_m: 2000
+    hidden_size: 2048
+    num_layers: 24
+    num_heads: 8
+    vocab_size: 248320
+    license: apache-2.0
+    architecture: Qwen3_5ForConditionalGeneration (text backbone)
+    tokenizer: Qwen3.5 BPE
+    release_date: "2026-03"
+    native_dtype: bfloat16
+    notes: Parameter-scale control; same architecture family as 0.8B.

@@ -1,0 +1,11 @@
+{
+  "model": "gpt2",
+  "n_samples": 10,
+  "hidden_relative_error_mean": 0.0006695661921345686,
+  "hidden_relative_error_max": 0.002762517524893691,
+  "hidden_row_cosine_min": 0.999997929336595,
+  "metric_vector_relative_error_mean": 0.0008068221920552868,
+  "metric_vector_relative_error_max": 0.003052211029893071,
+  "metric_vector_cosine_mean": 0.9999999980658681,
+  "metric_vector_cosine_min": 0.9999999219441472
+}
